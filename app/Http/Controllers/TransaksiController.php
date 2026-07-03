@@ -156,7 +156,7 @@ class TransaksiController extends Controller
      */
     private function hitungDenda($transaksi, $tanggalDikembalikan)
     {
-        $hariTerlambat = $transaksi->tanggal_kembali->diffInDays($tanggalDikembalikan, false);
+        $hariTerlambat = floor($transaksi->tanggal_kembali->diffInDays($tanggalDikembalikan, false));
         
         if ($hariTerlambat > 0) {
             // Denda Rp 5.000 per hari

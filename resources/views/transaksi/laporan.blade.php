@@ -3,7 +3,7 @@
 @section('title', 'Laporan Transaksi')
 
 @section('content')
-<div class="d-flex justify-content-between align-items-center mb-4">
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
     <h1><i class="bi bi-file-text"></i> Laporan Transaksi</h1>
     <div>
         <a href="{{ route('transaksi.export-pdf', request()->query()) }}" class="btn btn-danger">

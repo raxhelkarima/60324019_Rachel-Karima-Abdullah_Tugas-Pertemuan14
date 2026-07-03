@@ -71,7 +71,11 @@
                             </tr>
                             <tr>
                                 <td>Denda</td>
-                                <td>: <strong class="text-danger">Rp {{ number_format($transaksi->denda, 0, ',', '.') }}</strong></td>
+                                <td>: <strong class="text-danger">Rp {{ number_format($transaksi->denda, 0, ',', '.') }}</strong>
+                                    @if($transaksi->denda > 0)
+                                        <br><small class="text-muted">{{ $transaksi->terlambat }} hari x Rp 5.000/hari</small>
+                                    @endif
+                                </td>
                             </tr>
                             <tr>
                                 <td>Keterangan</td>
@@ -88,14 +92,54 @@
                     </a>
                     @if($transaksi->status == 'Dipinjam')
                         <form action="{{ route('transaksi.kembalikan', $transaksi->id) }}" 
-                              method="POST"
-                              onsubmit="return confirm('Yakin ingin mengembalikan buku ini?')">
+                            method="POST"
+                            id="form-kembalikan">
                             @csrf
                             @method('PUT')
-                            <button type="submit" class="btn btn-success">
+                            <button type="button" class="btn btn-success" id="btn-kembalikan">
                                 <i class="bi bi-check-circle"></i> Kembalikan Buku
                             </button>
                         </form>
+
+                        @push('scripts')
+                        <script>
+                            document.getElementById('btn-kembalikan').addEventListener('click', function() {
+                                @if($transaksi->terlambat > 0)
+                                    Swal.fire({
+                                        title: 'Kembalikan Buku?',
+                                        html: `<p>Buku ini <strong>terlambat {{ $transaksi->terlambat }} hari</strong>.</p>
+                                            <p>Estimasi denda: <strong class="text-danger">Rp {{ number_format($transaksi->terlambat * 5000, 0, ',', '.') }}</strong></p>
+                                            <p>Apakah anda yakin ingin mengembalikan buku ini?</p>`,
+                                        icon: 'warning',
+                                        showCancelButton: true,
+                                        confirmButtonColor: '#198754',
+                                        cancelButtonColor: '#6c757d',
+                                        confirmButtonText: 'Ya, Kembalikan!',
+                                        cancelButtonText: 'Batal'
+                                    }).then((result) => {
+                                        if (result.isConfirmed) {
+                                            document.getElementById('form-kembalikan').submit();
+                                        }
+                                    });
+                                @else
+                                    Swal.fire({
+                                        title: 'Kembalikan Buku?',
+                                        text: 'Apakah anda yakin ingin mengembalikan buku ini?',
+                                        icon: 'question',
+                                        showCancelButton: true,
+                                        confirmButtonColor: '#198754',
+                                        cancelButtonColor: '#6c757d',
+                                        confirmButtonText: 'Ya, Kembalikan!',
+                                        cancelButtonText: 'Batal'
+                                    }).then((result) => {
+                                        if (result.isConfirmed) {
+                                            document.getElementById('form-kembalikan').submit();
+                                        }
+                                    });
+                                @endif
+                            });
+                        </script>
+                        @endpush
                     @endif
                 </div>
             </div>

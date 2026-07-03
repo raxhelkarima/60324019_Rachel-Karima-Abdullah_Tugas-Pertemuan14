@@ -44,9 +44,9 @@ class Transaksi extends Model
     public function getDurasiPeminjamanAttribute()
     {
         if ($this->tanggal_dikembalikan) {
-            return $this->tanggal_pinjam->diffInDays($this->tanggal_dikembalikan);
+            return floor($this->tanggal_pinjam->diffInDays($this->tanggal_dikembalikan));
         }
-        return $this->tanggal_pinjam->diffInDays(now());
+        return floor($this->tanggal_pinjam->diffInDays(now()));
     }
  
     // Accessor untuk cek terlambat (hari)
@@ -54,13 +54,13 @@ class Transaksi extends Model
     {
         if ($this->status == 'Dikembalikan') {
             if ($this->tanggal_dikembalikan > $this->tanggal_kembali) {
-                return $this->tanggal_kembali->diffInDays($this->tanggal_dikembalikan);
+                return floor($this->tanggal_kembali->diffInDays($this->tanggal_dikembalikan));
             }
             return 0;
         }
         
         if (now() > $this->tanggal_kembali) {
-            return $this->tanggal_kembali->diffInDays(now());
+            return floor($this->tanggal_kembali->diffInDays(now()));
         }
         
         return 0;

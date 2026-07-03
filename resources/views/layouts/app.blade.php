@@ -38,9 +38,6 @@
             padding: 2rem 0;
         }
     </style>
-
-    {{-- Tailwind/Vite untuk dashboard Breeze --}}
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
     
     @stack('styles')
 </head>
